@@ -1,0 +1,15 @@
+---
+const clientId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim();
+const slotId = Astro.props.slotId ?? import.meta.env.PUBLIC_ADSENSE_SLOT_ID?.trim();
+---
+
+{clientId && slotId && (
+  <ins
+    class="adsbygoogle block min-h-0 overflow-hidden"
+    style="display:block"
+    data-ad-client={clientId}
+    data-ad-slot={slotId}
+    data-ad-format="auto"
+    data-full-width-responsive="true"
+  ></ins>
+)}

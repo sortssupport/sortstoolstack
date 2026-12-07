@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: #172033;
+}
+
+::selection {
+  background: #c7d2fe;
+}
+
+.article-content h2 {
+  margin-top: 2.4rem;
+  margin-bottom: 0.9rem;
+  color: #111827;
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.article-content h3 {
+  margin-top: 1.7rem;
+  margin-bottom: 0.6rem;
+  color: #1f2937;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.article-content p,
+.article-content ul,
+.article-content ol {
+  margin: 0.9rem 0;
+  color: #475569;
+  font-size: 1.04rem;
+  line-height: 1.85;
+}
+
+.article-content ul,
+.article-content ol {
+  padding-left: 1.5rem;
+}
+
+.article-content ul {
+  list-style: disc;
+}
+
+.article-content ol {
+  list-style: decimal;
+}
+
+.article-content li {
+  padding-left: 0.25rem;
+  margin: 0.35rem 0;
+}
+
+.article-content a {
+  color: #4f46e5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-content pre {
+  overflow-x: auto;
+  margin: 1.2rem 0;
+  border: 1px solid #263248;
+  border-radius: 0.9rem;
+  background: #101827;
+  padding: 1.2rem;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.article-content :not(pre) > code {
+  border-radius: 0.3rem;
+  background: #e2e8f0;
+  padding: 0.15rem 0.35rem;
+  color: #334155;
+  font-size: 0.9em;
+}
+
+.article-content blockquote {
+  margin: 1.2rem 0;
+  border-left: 3px solid #818cf8;
+  padding: 0.2rem 0 0.2rem 1rem;
+  color: #475569;
+}
