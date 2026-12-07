@@ -5,9 +5,10 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  noindex?: boolean;
 }
 
-const { title, description, canonicalPath = Astro.url.pathname } = Astro.props;
+const { title, description, canonicalPath = Astro.url.pathname, noindex = false } = Astro.props;
 const canonical = new URL(canonicalPath, Astro.site);
 const adsenseClientId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim();
 ---
@@ -19,6 +20,7 @@ const adsenseClientId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f8fafc" />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>

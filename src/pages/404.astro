@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page Not Found | SortsToolStack"
+  description="The page you’re looking for could not be found. Explore SortsToolStack developer guides and tools."
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="mx-auto max-w-3xl px-5 py-20 text-center sm:px-8 sm:py-28">
+    <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">404 · Page not found</p>
+    <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">We can’t find that page.</h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg leading-8 text-slate-600">
+      The link may be outdated, or the page may have moved. Try one of these places to get back on track.
+    </p>
+    <nav class="mt-9 flex flex-wrap justify-center gap-3" aria-label="Helpful links">
+      <a href="/" class="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700">Go to homepage</a>
+      <a href="/blog" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700">Browse developer guides</a>
+      <a href="https://devtools.sortstoolstack.in" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700">Open DevTools <span aria-hidden="true">↗</span></a>
+    </nav>
+  </section>
+</BaseLayout>

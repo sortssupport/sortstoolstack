@@ -31,3 +31,7 @@ npx wrangler pages deploy ./dist --project-name sortstoolstack-root
 ```
 
 The Cloudflare account must be authenticated and the Pages project must exist or be created during deployment.
+
+## Hostinger shared hosting
+
+Run `npm run build`, then upload the **contents** of `dist/` into `public_html` (not the `dist` folder itself). The output includes `.htaccess` for Apache/LiteSpeed redirects, clean routes, headers, and the custom `404.html` page. Make sure your upload method includes the hidden `.htaccess` file.
