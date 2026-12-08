@@ -33,5 +33,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./dist/
-          server-dir: ./domains/sortstoolstack.in/public_html/
-          state-name: .ftp-deploy-sync-state-v2.json
+          server-dir: ./
+          state-name: .ftp-deploy-sync-state-v3.json
