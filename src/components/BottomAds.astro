@@ -1,0 +1,16 @@
+---
+import AdSlot from "./AdSlot.astro";
+import { BOTTOM_AD_SLOTS } from "../config/ads";
+
+const slots = BOTTOM_AD_SLOTS.slice(0, 3);
+const active = slots.filter(Boolean);
+const render = active.length > 0 || import.meta.env.DEV;
+---
+
+{render && (
+  <section class="mx-auto mt-16 max-w-7xl px-5 sm:px-8" aria-label="Advertisements">
+    <div class="grid gap-5 md:grid-cols-3">
+      {slots.map((id) => <AdSlot slotId={id} />)}
+    </div>
+  </section>
+)}

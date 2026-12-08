@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import BottomAds from "../components/BottomAds.astro";
+import { ADSENSE_CLIENT_ID } from "../config/ads";
 
 interface Props {
   title: string;
@@ -35,7 +37,6 @@ const {
 const site = Astro.site!;
 const canonical = new URL(canonicalPath, site);
 const imageUrl = new URL(image, site);
-const adsenseClientId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim();
 
 const orgId = new URL("/#organization", site).href;
 const websiteId = new URL("/#website", site).href;
@@ -155,13 +156,12 @@ const allJsonLd = [...baseJsonLd, ...pageJsonLd, ...jsonLd];
 
     {allJsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <title>{title}</title>
-    {adsenseClientId && (
-      <script
-        async
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
-        crossorigin="anonymous"
-      ></script>
-    )}
+    <meta name="google-adsense-account" content={ADSENSE_CLIENT_ID} />
+    <script
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+      crossorigin="anonymous"
+    ></script>
   </head>
   <body class="min-h-screen antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-indigo-700 focus:shadow-lg">Skip to content</a>
@@ -203,6 +203,7 @@ const allJsonLd = [...baseJsonLd, ...pageJsonLd, ...jsonLd];
     <main id="main">
       <slot />
     </main>
+    {!noindex && <BottomAds />}
     <footer class="relative mt-20 overflow-hidden border-t border-slate-200 bg-white">
       <div class="h-1 w-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-40 -left-32 size-96 rounded-full bg-indigo-100/60 blur-3xl" aria-hidden="true"></div>

@@ -1,15 +1,31 @@
 ---
-const clientId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim();
-const slotId = Astro.props.slotId ?? import.meta.env.PUBLIC_ADSENSE_SLOT_ID?.trim();
+import { ADSENSE_CLIENT_ID } from "../config/ads";
+
+interface Props {
+  slotId?: string;
+  label?: string;
+}
+
+const { slotId, label = "Advertisement" } = Astro.props;
+const showPlaceholder = import.meta.env.DEV && !slotId;
 ---
 
-{clientId && slotId && (
-  <ins
-    class="adsbygoogle block min-h-0 overflow-hidden"
-    style="display:block"
-    data-ad-client={clientId}
-    data-ad-slot={slotId}
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
-)}
+{slotId ? (
+  <div class="ad-slot">
+    <p class="ad-label">{label}</p>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={ADSENSE_CLIENT_ID}
+      data-ad-slot={slotId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+) : showPlaceholder ? (
+  <div class="ad-slot ad-slot--placeholder">
+    <p class="ad-label">{label}</p>
+    <div class="grid min-h-[250px] place-items-center rounded-xl border-2 border-dashed border-slate-300 text-xs text-slate-400">Ad slot — add its ID in src/config/ads.ts</div>
+  </div>
+) : null}
