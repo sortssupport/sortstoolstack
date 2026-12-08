@@ -12,6 +12,10 @@ interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   jsonLd?: Record<string, unknown>[];
+  /** schema.org page type, e.g. AboutPage, ContactPage, CollectionPage */
+  pageType?: string;
+  /** Breadcrumb trail after Home, e.g. [{ name: "About", path: "/about/" }] */
+  breadcrumbs?: { name: string; path: string }[];
 }
 
 const {
@@ -25,6 +29,8 @@ const {
   publishedTime,
   modifiedTime,
   jsonLd = [],
+  pageType = "WebPage",
+  breadcrumbs = [],
 } = Astro.props;
 const site = Astro.site!;
 const canonical = new URL(canonicalPath, site);
@@ -50,6 +56,13 @@ const baseJsonLd = [
     image: new URL("/og-image.jpg", site).href,
     description: "All-in-one online tools: privacy-first browser utilities and practical developer guides.",
     email: "support@sortstoolstack.in",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: "support@sortstoolstack.in",
+      availableLanguage: ["English"],
+    },
+    knowsAbout: ["Developer tools", "Image compression", "PDF compression", "Data formats", "APIs", "Content creator tools"],
     owns: [
       { "@type": "WebApplication", name: "DevTools", url: "https://devtools.sortstoolstack.in/", applicationCategory: "DeveloperApplication", operatingSystem: "Any (web browser)", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
       { "@type": "WebApplication", name: "IMVORA", url: "https://imvora.sortstoolstack.in/", applicationCategory: "MultimediaApplication", operatingSystem: "Any (web browser)", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
@@ -68,7 +81,34 @@ const baseJsonLd = [
     inLanguage: "en",
   },
 ];
-const allJsonLd = [...baseJsonLd, ...jsonLd];
+const pageJsonLd: Record<string, unknown>[] = [];
+if (!noindex && type !== "article") {
+  pageJsonLd.push({
+    "@context": "https://schema.org",
+    "@type": pageType,
+    "@id": `${canonical.href}#webpage`,
+    url: canonical.href,
+    name: title,
+    description,
+    isPartOf: { "@id": websiteId },
+    about: { "@id": orgId },
+    primaryImageOfPage: { "@type": "ImageObject", url: imageUrl.href },
+    inLanguage: "en",
+  });
+}
+if (breadcrumbs.length) {
+  pageJsonLd.push({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...breadcrumbs].map((b, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: b.name,
+      item: new URL(b.path, site).href,
+    })),
+  });
+}
+const allJsonLd = [...baseJsonLd, ...pageJsonLd, ...jsonLd];
 ---
 
 <!doctype html>
@@ -101,7 +141,7 @@ const allJsonLd = [...baseJsonLd, ...jsonLd];
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:secure_url" content={imageUrl} />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:type" content={image.endsWith(".png") ? "image/png" : "image/jpeg"} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={imageAlt} />

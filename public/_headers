@@ -1,3 +1,10 @@
+# Keep Cloudflare Pages preview/default URLs out of Google (canonical site is https://sortstoolstack.in)
+https://sortstoolstack-root.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:branch.sortstoolstack-root.pages.dev/*
+  X-Robots-Tag: noindex
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

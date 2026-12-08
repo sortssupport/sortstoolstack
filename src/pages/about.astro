@@ -1,9 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
-<BaseLayout title="About SortsToolStack" description="Learn about the SortsToolStack mission, editorial approach, and digital products.">
+<BaseLayout
+  title="About SortsToolStack — Free Online Tools for Developers & Creators"
+  description="About SortsToolStack: the team behind DevTools, IMVORA image compressor, Pageox PDF tools and PulseGrid creator tools — our mission, products and editorial approach."
+  pageType="AboutPage"
+  image="/og/about.png"
+  breadcrumbs={[{ name: "About", path: "/about/" }]}
+>
   <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
-    <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">About us</p>
+    <img src="/logos/sortstoolstack-logo.webp" alt="SortsToolStack — All-in-one online tools" width="639" height="240" class="reveal h-24 w-auto sm:h-28" />
+    <p class="mt-8 text-sm font-semibold uppercase tracking-wider text-indigo-600">About us</p>
     <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-slate-950">Useful tools. Clear explanations. A more thoughtful web.</h1>
     <p class="mt-6 text-lg leading-8 text-slate-600">SortsToolStack is an independent digital product and publishing project focused on helping people work more confidently with technology. We bring practical browser utilities together with technical guides that explain not only what to do, but why it works.</p>
     <h2 class="mt-10 text-2xl font-bold text-slate-900">Our mission</h2>
