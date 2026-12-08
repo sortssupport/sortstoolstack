@@ -9,9 +9,44 @@ export async function getStaticPaths() {
 
 const { guide } = Astro.props;
 const { Content } = await render(guide);
+const url = new URL(`/blog/${guide.id}`, Astro.site).href;
+const articleJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: guide.data.title,
+    description: guide.data.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: guide.data.pubDate.toISOString(),
+    dateModified: (guide.data.updatedDate ?? guide.data.pubDate).toISOString(),
+    articleSection: guide.data.category,
+    inLanguage: "en",
+    image: new URL("/og-image.jpg", Astro.site).href,
+    author: { "@type": "Organization", "@id": new URL("/#organization", Astro.site).href, name: "SortsToolStack", url: Astro.site!.href },
+    publisher: { "@id": new URL("/#organization", Astro.site).href },
+    isPartOf: { "@id": new URL("/#website", Astro.site).href },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: Astro.site!.href },
+      { "@type": "ListItem", position: 2, name: "Developer guides", item: new URL("/blog", Astro.site).href },
+      { "@type": "ListItem", position: 3, name: guide.data.title, item: url },
+    ],
+  },
+];
 ---
 
-<BaseLayout title={`${guide.data.title} | SortsToolStack`} description={guide.data.description}>
+<BaseLayout
+  title={`${guide.data.title} | SortsToolStack`}
+  description={guide.data.description}
+  type="article"
+  publishedTime={guide.data.pubDate}
+  modifiedTime={guide.data.updatedDate ?? guide.data.pubDate}
+  jsonLd={articleJsonLd}
+>
   <article class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
     <a href="/blog" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">← All developer guides</a>
     <header class="mt-8 border-b border-slate-200 pb-8">

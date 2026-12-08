@@ -8,66 +8,103 @@ const guides = (await getCollection("blog"))
 ---
 
 <BaseLayout
-  title="SortsToolStack — Practical Tools & Developer Guides"
-  description="Explore privacy-first browser utilities, digital platforms, and practical technical guides from SortsToolStack."
+  title="SortsToolStack — All-in-One Online Tools for Developers & Creators"
+  description="SortsToolStack: free, privacy-first online tools — DevTools (28+ developer utilities), IMVORA image compressor, Pageox PDF tools, PulseGrid creator tools — plus practical developer guides."
 >
-  <section class="relative overflow-hidden bg-white">
-    <div class="absolute -right-32 -top-40 size-[30rem] rounded-full bg-indigo-100/70 blur-3xl" aria-hidden="true"></div>
-    <div class="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 md:grid-cols-[1.1fr_0.9fr] md:items-center md:py-28">
+  <section class="hero-spot relative overflow-hidden bg-white" data-spotlight>
+    <div class="hero-grid absolute inset-0" aria-hidden="true"></div>
+    <div class="blob blob-a absolute -right-32 -top-40 size-[32rem] rounded-full bg-indigo-200/60 blur-3xl" aria-hidden="true"></div>
+    <div class="blob blob-b absolute -left-40 top-40 size-[26rem] rounded-full bg-cyan-100/70 blur-3xl" aria-hidden="true"></div>
+    <div class="blob blob-c absolute bottom-0 right-1/3 size-72 rounded-full bg-fuchsia-100/60 blur-3xl" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-7xl gap-14 px-5 py-16 sm:px-8 md:grid-cols-[1.1fr_0.9fr] md:items-center md:py-24 lg:py-28">
       <div>
-        <p class="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-indigo-700"><span class="size-1.5 rounded-full bg-indigo-500"></span>Useful by design. Private by default.</p>
-        <h1 class="mt-6 max-w-2xl text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">Tools and know-how for getting good work done.</h1>
-        <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">SortsToolStack brings together thoughtful browser-based utilities, digital products, and clear developer guides—so you can solve everyday technical tasks with less friction.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#products" class="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">Explore our products <span aria-hidden="true">↓</span></a>
-          <a href="/blog" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700">Read developer guides</a>
+        <p style="--d:0ms" class="reveal inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-indigo-700 shadow-sm"><span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-indigo-400 opacity-60"></span><span class="relative inline-flex size-2 rounded-full bg-indigo-500"></span></span>All-in-one online tools</p>
+        <h1 style="--d:80ms" class="reveal mt-6 max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">Tools and know-how for getting <span class="brand-text brand-text-animated">good work done.</span></h1>
+        <p style="--d:160ms" class="reveal mt-6 max-w-xl text-lg leading-8 text-slate-600">SortsToolStack brings together thoughtful browser-based utilities, digital products, and clear developer guides—so you can solve everyday technical tasks with less friction.</p>
+        <div style="--d:240ms" class="reveal mt-8 flex flex-wrap gap-3">
+          <a href="#products" class="btn-shine inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-500/40">Explore our products <span aria-hidden="true">↓</span></a>
+          <a href="/blog" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:text-indigo-700">Read developer guides</a>
         </div>
+        <dl style="--d:320ms" class="reveal mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-slate-200 pt-6">
+          <div><dt class="text-xs font-medium text-slate-500">Products</dt><dd class="mt-1 text-2xl font-extrabold text-slate-950">4</dd></div>
+          <div><dt class="text-xs font-medium text-slate-500">Dev utilities</dt><dd class="mt-1 text-2xl font-extrabold text-slate-950">28+</dd></div>
+          <div><dt class="text-xs font-medium text-slate-500">Sign-up needed</dt><dd class="mt-1 text-2xl font-extrabold text-slate-950">None</dd></div>
+        </dl>
       </div>
-      <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-xl shadow-slate-200/60 sm:p-7">
-        <div class="flex items-center justify-between border-b border-slate-200 pb-4">
-          <div><p class="text-sm font-semibold text-slate-900">A calmer workflow</p><p class="mt-1 text-xs text-slate-500">Small tools, useful answers</p></div>
-          <span class="rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-100">Ready when you are</span>
+      <div style="--d:200ms" class="reveal hero-stage relative">
+        <div class="hero-halo absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-cyan-400/30 via-indigo-500/30 to-fuchsia-500/30 blur-2xl" aria-hidden="true"></div>
+        <div class="hero-float">
+        <div class="tilt relative rounded-3xl border border-white/70 bg-white/90 p-5 shadow-2xl shadow-indigo-900/10 sm:p-7" data-tilt data-tilt-max="10">
+          <span class="tilt-glare" aria-hidden="true"></span>
+          <img src="/logos/sortstoolstack-mark.webp" alt="" width="192" height="192" class="hero-badge pointer-events-none absolute -right-10 -top-20 hidden size-24 sm:block" aria-hidden="true" />
+          <div class="depth-1 flex items-center justify-between border-b border-slate-200 pb-4">
+            <div class="flex items-center gap-3">
+              <img src="/logos/sortstoolstack-mark.webp" alt="" width="192" height="192" class="size-11" />
+              <div><p class="text-sm font-bold text-slate-900">The SortsToolStack suite</p><p class="mt-0.5 text-xs text-slate-500">Small tools, useful answers</p></div>
+            </div>
+            <span class="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-100">● Live</span>
+          </div>
+          <div class="depth-2 mt-5 grid grid-cols-2 gap-3">
+            <a href="https://devtools.sortstoolstack.in" class="hero-app"><img src="/logos/devtools.webp" alt="" width="48" height="48" class="float-icon" style="--fd:0s" /><span><span class="block text-sm font-bold text-slate-900">DevTools</span><span class="block text-xs text-slate-500">Developer utilities</span></span></a>
+            <a href="https://imvora.sortstoolstack.in/" class="hero-app"><img src="/logos/imvora.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-1.2s" /><span><span class="block text-sm font-bold text-slate-900">IMVORA</span><span class="block text-xs text-slate-500">Image compression</span></span></a>
+            <a href="https://pulsegrid.sortstoolstack.in/" class="hero-app"><img src="/logos/pulsegrid.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-2.4s" /><span><span class="block text-sm font-bold text-slate-900">PulseGrid</span><span class="block text-xs text-slate-500">Creator tools</span></span></a>
+            <a href="https://pageox.sortstoolstack.in/" class="hero-app"><img src="/logos/pageox.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-3.6s" /><span><span class="block text-sm font-bold text-slate-900">Pageox</span><span class="block text-xs text-slate-500">PDF utilities</span></span></a>
+            <div class="gradient-flow col-span-2 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-4 text-white shadow-lg shadow-indigo-500/20"><p class="text-sm font-semibold">🔒 Your data stays yours</p><p class="mt-1 text-xs leading-5 text-indigo-100">Our browser-first utilities handle common tasks without making you sign up or upload files to a server.</p></div>
+          </div>
         </div>
-        <div class="mt-5 grid grid-cols-2 gap-3">
-          <div class="rounded-2xl bg-white p-4 ring-1 ring-slate-200"><span class="text-xl">⌘</span><p class="mt-3 text-sm font-semibold">Developer utilities</p><p class="mt-1 text-xs leading-5 text-slate-500">Format, inspect, convert, and validate.</p></div>
-          <div class="rounded-2xl bg-white p-4 ring-1 ring-slate-200"><span class="text-xl">✦</span><p class="mt-3 text-sm font-semibold">Practical guides</p><p class="mt-1 text-xs leading-5 text-slate-500">Explanations with examples you can use.</p></div>
-          <div class="col-span-2 rounded-2xl bg-indigo-600 p-4 text-white"><p class="text-sm font-semibold">Your data stays yours</p><p class="mt-1 text-xs leading-5 text-indigo-100">Our browser-first utilities are designed to handle common tasks without making you sign up or upload files to a server.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="products" class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-    <div class="max-w-2xl">
+  <section id="products" class="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8">
+    <div class="reveal mx-auto max-w-2xl text-center">
       <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">The product suite</p>
-      <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-950">A useful starting point for your next task.</h2>
-      <p class="mt-4 leading-7 text-slate-600">Explore focused products built for real workflows, each with a clear purpose and straightforward experience.</p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">One stack. <span class="brand-text brand-text-animated">Every everyday tool.</span></h2>
+      <p class="mt-4 leading-7 text-slate-600">Explore focused products built for real workflows, each with a clear purpose and a straightforward experience.</p>
     </div>
-    <div class="mt-9 grid gap-5 md:grid-cols-2">
-      <a href="https://devtools.sortstoolstack.in" class="group rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg">
-        <div class="flex items-start justify-between"><span class="grid size-12 place-items-center rounded-2xl bg-indigo-50 text-2xl">⌘</span><span class="text-slate-400 transition group-hover:translate-x-1 group-hover:text-indigo-600" aria-hidden="true">↗</span></div>
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      <a href="https://devtools.sortstoolstack.in" class="product-card tilt reveal group" data-tilt style="--d:0ms;--accent:#4f46e5;--glow:rgb(79 70 229 / 0.18)">
+        <span class="tilt-glare" aria-hidden="true"></span>
+        <div class="depth-2 flex items-start justify-between"><img src="/logos/devtools.webp" alt="DevTools logo" width="64" height="64" loading="lazy" class="product-logo" /><span class="product-arrow" aria-hidden="true">↗</span></div>
         <h3 class="mt-6 text-xl font-bold text-slate-950">DevTools</h3>
         <p class="mt-3 leading-7 text-slate-600">A collection of 28+ browser-based developer and DBA utilities for everyday encoding, formatting, data conversion, and database tasks.</p>
-        <span class="mt-5 inline-block text-sm font-semibold text-indigo-600">Explore DevTools <span aria-hidden="true">→</span></span>
+        <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-indigo-600">Explore DevTools <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
       </a>
-      <a href="https://immova.sortstoolstack.in" class="group rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg">
-        <div class="flex items-start justify-between"><span class="grid size-12 place-items-center rounded-2xl bg-emerald-50 text-2xl">⌂</span><span class="text-slate-400 transition group-hover:translate-x-1 group-hover:text-emerald-600" aria-hidden="true">↗</span></div>
-        <h3 class="mt-6 text-xl font-bold text-slate-950">Immova</h3>
-        <p class="mt-3 leading-7 text-slate-600">A dedicated digital platform in the SortsToolStack family. Visit Immova to learn about its current features and services.</p>
-        <span class="mt-5 inline-block text-sm font-semibold text-emerald-700">Discover Immova <span aria-hidden="true">→</span></span>
+      <a href="https://imvora.sortstoolstack.in/" class="product-card tilt reveal group" data-tilt style="--d:120ms;--accent:#0ea5e9;--glow:rgb(14 165 233 / 0.18)">
+        <span class="tilt-glare" aria-hidden="true"></span>
+        <div class="depth-2 flex items-start justify-between"><img src="/logos/imvora.webp" alt="IMVORA logo" width="64" height="64" loading="lazy" class="product-logo" /><span class="product-arrow" aria-hidden="true">↗</span></div>
+        <h3 class="mt-6 text-xl font-bold text-slate-950">IMVORA</h3>
+        <p class="mt-3 leading-7 text-slate-600">Compress images online for free. Fast, browser-based photo compression and image optimization without sacrificing quality.</p>
+        <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-sky-700">Open IMVORA <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
+      </a>
+      <a href="https://pulsegrid.sortstoolstack.in/" class="product-card tilt reveal group" data-tilt style="--d:0ms;--accent:#10b981;--glow:rgb(16 185 129 / 0.18)">
+        <span class="tilt-glare" aria-hidden="true"></span>
+        <div class="depth-2 flex items-start justify-between"><img src="/logos/pulsegrid.webp" alt="PulseGrid logo" width="64" height="64" loading="lazy" class="product-logo" /><span class="product-arrow" aria-hidden="true">↗</span></div>
+        <h3 class="mt-6 text-xl font-bold text-slate-950">PulseGrid</h3>
+        <p class="mt-3 leading-7 text-slate-600">YouTube and social media support tools built to help creators plan, optimize, and streamline their content workflows.</p>
+        <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-emerald-700">Explore PulseGrid <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
+      </a>
+      <a href="https://pageox.sortstoolstack.in/" class="product-card tilt reveal group" data-tilt style="--d:120ms;--accent:#a855f7;--glow:rgb(168 85 247 / 0.18)">
+        <span class="tilt-glare" aria-hidden="true"></span>
+        <div class="depth-2 flex items-start justify-between"><img src="/logos/pageox.webp" alt="Pageox logo" width="64" height="64" loading="lazy" class="product-logo" /><span class="product-arrow" aria-hidden="true">↗</span></div>
+        <h3 class="mt-6 text-xl font-bold text-slate-950">Pageox</h3>
+        <p class="mt-3 leading-7 text-slate-600">Compress PDFs and handle all your PDF-related tasks—fast, straightforward document utilities for everyday workflows.</p>
+        <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-purple-700">Open Pageox <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
       </a>
     </div>
   </section>
 
   <section class="border-y border-slate-200 bg-white">
     <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-      <div class="flex flex-wrap items-end justify-between gap-5">
+      <div class="reveal flex flex-wrap items-end justify-between gap-5">
         <div><p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">From the publication</p><h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-950">Latest developer guides</h2><p class="mt-3 max-w-xl leading-7 text-slate-600">Straightforward explanations of formats, APIs, time, and the small details that make technical work easier.</p></div>
         <a href="/blog" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">Browse all guides <span aria-hidden="true">→</span></a>
       </div>
       <div class="mt-9 grid gap-5 md:grid-cols-3">
-        {guides.map((guide) => (
-          <a href={`/blog/${guide.id}`} class="group rounded-2xl border border-slate-200 p-6 transition hover:border-indigo-200 hover:shadow-md">
+        {guides.map((guide, i) => (
+          <a href={`/blog/${guide.id}`} style={`--d:${i * 110}ms`} class="guide-card tilt reveal group rounded-2xl border border-slate-200 bg-white p-6" data-tilt data-tilt-max="6">
+            <span class="tilt-glare" aria-hidden="true"></span>
             <div class="flex items-center justify-between text-xs font-medium text-slate-500"><span class="rounded-full bg-slate-100 px-2.5 py-1">{guide.data.category}</span><span>{guide.data.readingTime}</span></div>
             <h3 class="mt-5 text-lg font-bold leading-7 text-slate-900 group-hover:text-indigo-700">{guide.data.title}</h3>
             <p class="mt-3 text-sm leading-6 text-slate-600">{guide.data.description}</p>
