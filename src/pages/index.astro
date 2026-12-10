@@ -9,7 +9,7 @@ const guides = (await getCollection("blog"))
 const faqs = [
   {
     q: "What is SortsToolStack?",
-    a: "SortsToolStack is a suite of free, browser-based online tools and practical developer guides. It includes DevTools (28+ developer and DBA utilities), IMVORA (online image compressor), Pageox (PDF compressor and PDF tools) and PulseGrid (YouTube and social media creator tools).",
+    a: "SortsToolStack is a suite of free, browser-based online tools and practical developer guides. It includes DevTools (28+ developer and DBA utilities), IMVORA (online image compressor), Pageox (PDF compressor and PDF tools), PulseGrid (YouTube and social media creator tools), NUMIX (calculators and unit converters), PLAGIX (private text comparison and writing checks) and LOGIQO (free browser games for all ages).",
   },
   {
     q: "Are SortsToolStack tools free to use?",
@@ -36,6 +36,18 @@ const faqs = [
     a: "PulseGrid (pulsegrid.sortstoolstack.in) offers YouTube and social media support tools that help creators plan, optimize and streamline their content workflows.",
   },
   {
+    q: "Where can I find free online calculators and converters?",
+    a: "Use NUMIX at numix.sortstoolstack.in. It offers fast, free financial calculators, everyday calculators and unit converters that run in your browser.",
+  },
+  {
+    q: "What is PLAGIX?",
+    a: "PLAGIX (plagix.sortstoolstack.in) lets you compare text with your own references, find repeated passages and review writing and citation patterns privately in your browser.",
+  },
+  {
+    q: "Does SortsToolStack have free online games?",
+    a: "Yes. LOGIQO (logiqo.sortstoolstack.in) has 50 free browser games — arcade, puzzle, brain, word and quiz games for all ages, on mobile and desktop, with no sign-up or download.",
+  },
+  {
     q: "How do I contact SortsToolStack?",
     a: "Email sortssupport@gmail.com with your question, feedback or a correction, and include the page or tool you are referring to.",
   },
@@ -56,7 +68,7 @@ const faqJsonLd = [
 
 <BaseLayout
   title="SortsToolStack — All-in-One Online Tools for Developers & Creators"
-  description="SortsToolStack: free, privacy-first online tools — DevTools (28+ developer utilities), IMVORA image compressor, Pageox PDF tools, PulseGrid creator tools — plus practical developer guides."
+  description="SortsToolStack: free, privacy-first online tools — DevTools (28+ developer utilities), IMVORA image compressor, Pageox PDF tools, PulseGrid creator tools, NUMIX calculators, PLAGIX text checker and LOGIQO games — plus practical developer guides."
   jsonLd={faqJsonLd}
 >
   <section class="hero-spot relative overflow-hidden bg-white" data-spotlight>
@@ -74,7 +86,7 @@ const faqJsonLd = [
           <a href="/blog" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:text-indigo-700">Read developer guides</a>
         </div>
         <dl style="--d:320ms" class="reveal mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-slate-200 pt-6">
-          <div><dt class="text-xs font-medium text-slate-500">Products</dt><dd class="mt-1 text-2xl font-extrabold text-slate-950">4</dd></div>
+          <div><dt class="text-xs font-medium text-slate-500">Products</dt><dd class="mt-1 text-2xl font-extrabold text-slate-950">7</dd></div>
           <div><dt class="text-xs font-medium text-slate-500">Dev utilities</dt><dd class="mt-1 text-2xl font-extrabold text-slate-950">28+</dd></div>
           <div><dt class="text-xs font-medium text-slate-500">Sign-up needed</dt><dd class="mt-1 text-2xl font-extrabold text-slate-950">None</dd></div>
         </dl>
@@ -97,6 +109,10 @@ const faqJsonLd = [
             <a href="https://imvora.sortstoolstack.in/" class="hero-app"><img src="/logos/imvora.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-1.2s" /><span><span class="block text-sm font-bold text-slate-900">IMVORA</span><span class="block text-xs text-slate-500">Image compression</span></span></a>
             <a href="https://pulsegrid.sortstoolstack.in/" class="hero-app"><img src="/logos/pulsegrid.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-2.4s" /><span><span class="block text-sm font-bold text-slate-900">PulseGrid</span><span class="block text-xs text-slate-500">Creator tools</span></span></a>
             <a href="https://pageox.sortstoolstack.in/" class="hero-app"><img src="/logos/pageox.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-3.6s" /><span><span class="block text-sm font-bold text-slate-900">Pageox</span><span class="block text-xs text-slate-500">PDF utilities</span></span></a>
+            <a href="https://numix.sortstoolstack.in/" class="hero-app"><img src="/logos/numix.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-0.6s" /><span><span class="block text-sm font-bold text-slate-900">NUMIX</span><span class="block text-xs text-slate-500">Calculators</span></span></a>
+            <a href="https://plagix.sortstoolstack.in/" class="hero-app"><img src="/logos/plagix.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-1.8s" /><span><span class="block text-sm font-bold text-slate-900">PLAGIX</span><span class="block text-xs text-slate-500">Text checker</span></span></a>
+            <a href="https://logiqo.sortstoolstack.in/" class="hero-app"><img src="/logos/logiqo.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-3s" /><span><span class="block text-sm font-bold text-slate-900">LOGIQO</span><span class="block text-xs text-slate-500">Fun games</span></span></a>
+            <a href="/blog" class="hero-app"><img src="/logos/sortstoolstack-mark.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-4.2s" /><span><span class="block text-sm font-bold text-slate-900">Guides</span><span class="block text-xs text-slate-500">Learn &amp; build</span></span></a>
             <div class="gradient-flow col-span-2 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-4 text-white shadow-lg shadow-indigo-500/20"><p class="text-sm font-semibold">🔒 Your data stays yours</p><p class="mt-1 text-xs leading-5 text-indigo-100">Our browser-first utilities handle common tasks without making you sign up or upload files to a server.</p></div>
           </div>
         </div>
@@ -139,6 +155,34 @@ const faqJsonLd = [
         <h3 class="mt-6 text-xl font-bold text-slate-950">Pageox</h3>
         <p class="mt-3 leading-7 text-slate-600">Compress PDFs and handle all your PDF-related tasks—fast, straightforward document utilities for everyday workflows.</p>
         <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-purple-700">Open Pageox <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
+      </a>
+      <a href="https://numix.sortstoolstack.in/" class="product-card tilt reveal group" data-tilt style="--d:0ms;--accent:#2563eb;--glow:rgb(37 99 235 / 0.18)">
+        <span class="tilt-glare" aria-hidden="true"></span>
+        <div class="depth-2 flex items-start justify-between"><img src="/logos/numix.webp" alt="NUMIX logo" width="64" height="64" loading="lazy" class="product-logo" /><span class="product-arrow" aria-hidden="true">↗</span></div>
+        <h3 class="mt-6 text-xl font-bold text-slate-950">NUMIX</h3>
+        <p class="mt-3 leading-7 text-slate-600">Fast, free online calculators and converters for everyday life — financial calculators, everyday tools and unit conversions, private by design.</p>
+        <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-blue-700">Open NUMIX <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
+      </a>
+      <a href="https://plagix.sortstoolstack.in/" class="product-card tilt reveal group" data-tilt style="--d:120ms;--accent:#7c3aed;--glow:rgb(124 58 237 / 0.18)">
+        <span class="tilt-glare" aria-hidden="true"></span>
+        <div class="depth-2 flex items-start justify-between"><img src="/logos/plagix.webp" alt="PLAGIX logo" width="64" height="64" loading="lazy" class="product-logo" /><span class="product-arrow" aria-hidden="true">↗</span></div>
+        <h3 class="mt-6 text-xl font-bold text-slate-950">PLAGIX</h3>
+        <p class="mt-3 leading-7 text-slate-600">Compare text with your own references, find repeated passages, and review writing and citation patterns privately in your browser.</p>
+        <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-violet-700">Open PLAGIX <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
+      </a>
+      <a href="https://logiqo.sortstoolstack.in/" class="product-card tilt reveal group" data-tilt style="--d:0ms;--accent:#e2552d;--glow:rgb(226 85 45 / 0.18)">
+        <span class="tilt-glare" aria-hidden="true"></span>
+        <div class="depth-2 flex items-start justify-between"><img src="/logos/logiqo.webp" alt="LOGIQO logo" width="64" height="64" loading="lazy" class="product-logo" /><span class="product-arrow" aria-hidden="true">↗</span></div>
+        <h3 class="mt-6 text-xl font-bold text-slate-950">LOGIQO</h3>
+        <p class="mt-3 leading-7 text-slate-600">50 free browser games for all ages — arcade, puzzle, brain, word and quiz games on mobile and desktop. No sign-up, no downloads, just fun.</p>
+        <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-orange-700">Play LOGIQO <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
+      </a>
+      <a href="/blog" class="product-card tilt reveal group" data-tilt style="--d:120ms;--accent:#db2777;--glow:rgb(219 39 119 / 0.18)">
+        <span class="tilt-glare" aria-hidden="true"></span>
+        <div class="depth-2 flex items-start justify-between"><img src="/logos/sortstoolstack-mark.webp" alt="Developer guides logo" width="64" height="64" loading="lazy" class="product-logo" /><span class="product-arrow" aria-hidden="true">→</span></div>
+        <h3 class="mt-6 text-xl font-bold text-slate-950">Developer guides</h3>
+        <p class="mt-3 leading-7 text-slate-600">Original, practical tutorials on data formats, APIs, security and everyday developer workflows — written to be useful standalone references.</p>
+        <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-pink-700">Read the guides <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
       </a>
     </div>
   </section>
