@@ -439,3 +439,17 @@ body {
 .ad-slot .adsbygoogle {
   min-height: 250px;
 }
+
+/* ---------- Phone & tablet tuning ---------- */
+.hero-app { min-width: 0; }
+.hero-app > span { min-width: 0; }
+.hero-app > span > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 480px) {
+  .hero-app { gap: 0.55rem; padding: 0.6rem; }
+  .hero-app img { width: 2.25rem; height: 2.25rem; }
+  .product-card { padding: 1.5rem; border-radius: 1.4rem; }
+}
+@media (hover: none) {
+  /* touch devices: no hover lift that sticks after a tap */
+  .hero-app:hover, .product-card:hover { transform: none; }
+}
