@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SocialLinks from "../components/SocialLinks.astro";
 
 const EMAIL = "sortssupport@gmail.com";
 
@@ -43,6 +44,10 @@ const report = [
       <a class="mt-4 inline-block break-all text-xl font-bold text-indigo-600 hover:text-indigo-800" href={`mailto:${EMAIL}`}>{EMAIL}</a>
       <p class="mt-4 text-sm leading-6 text-slate-600">For any assistance, please contact our support team.</p>
     </div>
+
+    <h2 class="mt-12 text-2xl font-bold text-slate-900">Follow Us</h2>
+    <p class="mt-4 leading-8 text-slate-600">Get updates, tips and new tool announcements on our social channels.</p>
+    <div class="mt-4"><SocialLinks size="lg" /></div>
 
     <h2 class="mt-12 text-2xl font-bold text-slate-900">How Can We Help You?</h2>
     <p class="mt-4 leading-8 text-slate-600">You can contact us regarding:</p>

@@ -1,0 +1,30 @@
+---
+import { INSTAGRAM_URL } from "../config/social";
+
+interface Props {
+  size?: "sm" | "lg";
+}
+const { size = "sm" } = Astro.props;
+const lg = size === "lg";
+---
+<div class:list={["flex flex-wrap items-center", lg ? "gap-3" : "gap-2.5"]}>
+  <a
+    href={INSTAGRAM_URL}
+    target="_blank"
+    rel="noopener me"
+    class:list={["social-link social-ig", lg && "social-lg"]}
+    aria-label="Follow SortsToolStack on Instagram (opens in a new tab)"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" /></svg>
+    <span>Instagram</span>
+  </a>
+  <span
+    class:list={["social-link social-yt is-soon", lg && "social-lg"]}
+    aria-label="SortsToolStack on YouTube — coming soon"
+    title="YouTube channel coming soon"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z" /></svg>
+    <span>YouTube</span>
+    <span class="social-soon">Coming soon</span>
+  </span>
+</div>
