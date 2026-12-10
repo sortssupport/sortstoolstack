@@ -14,7 +14,7 @@ const listJsonLd = [
     itemListElement: guides.map((g, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: new URL(`/blog/${g.id}/`, Astro.site).href,
+      url: new URL(`/blog/${g.id}`, Astro.site).href,
       name: g.data.title,
     })),
   },
@@ -26,7 +26,7 @@ const listJsonLd = [
   description="Free, practical developer tutorials from SortsToolStack: JWT debugging, regex patterns, cron syntax, JSON vs YAML vs CSV, Unix timestamps, SVG optimization, cURL to fetch and more."
   pageType="CollectionPage"
   image="/og/blog.png"
-  breadcrumbs={[{ name: "Developer guides", path: "/blog/" }]}
+  breadcrumbs={[{ name: "Developer guides", path: "/blog" }]}
   jsonLd={listJsonLd}
 >
   <section class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">

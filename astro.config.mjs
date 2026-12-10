@@ -3,7 +3,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { readdirSync, readFileSync } from "node:fs";
 
-// Map /blog/<slug>/ -> last modified date (updatedDate or pubDate) for the sitemap.
+// Map /blog/<slug> -> last modified date (updatedDate or pubDate) for the sitemap.
 const blogDir = new URL("./src/content/blog/", import.meta.url);
 const blogDates = new Map();
 let latest = new Date(0);
@@ -13,17 +13,22 @@ for (const file of readdirSync(blogDir).filter((f) => f.endsWith(".md"))) {
   if (!date) continue;
   const d = new Date(date.trim().replace(/^["']|["']$/g, ""));
   if (Number.isNaN(d.valueOf())) continue;
-  blogDates.set(`/blog/${file.replace(/\.md$/, "")}/`, d);
+  blogDates.set(`/blog/${file.replace(/\.md$/, "")}`, d);
   if (d > latest) latest = d;
 }
 
+// Canonical URL strategy: https, non-www, NO trailing slash (e.g. https://sortstoolstack.in/blog).
+// build.format "file" emits blog.html / privacy-policy.html so hosts serve /blog directly
+// (Cloudflare Pages 308-redirects /blog/ and /blog.html to /blog; Hostinger does the same via .htaccess).
 export default defineConfig({
   site: "https://sortstoolstack.in",
+  trailingSlash: "never",
+  build: { format: "file" },
   integrations: [
     sitemap({
       filter: (page) => !page.includes("/404"),
       serialize(item) {
-        const path = new URL(item.url).pathname;
+        const path = new URL(item.url).pathname.replace(/(.)\/$/, "$1");
         if (blogDates.has(path)) {
           item.lastmod = blogDates.get(path).toISOString();
           item.changefreq = "monthly";
@@ -32,7 +37,7 @@ export default defineConfig({
           item.lastmod = latest.toISOString();
           item.changefreq = "weekly";
           item.priority = 1.0;
-        } else if (path === "/blog/") {
+        } else if (path === "/blog") {
           item.lastmod = latest.toISOString();
           item.changefreq = "weekly";
           item.priority = 0.9;

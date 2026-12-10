@@ -11,8 +11,10 @@
 export const ADSENSE_CLIENT_ID =
   import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim() || "ca-pub-9627643651543998";
 
+// "SORTS_ToolStack_Display_Responsive" unit, reused in all three positions.
+// To track each position separately, create two more units and replace slots 2 and 3.
 export const BOTTOM_AD_SLOTS: string[] = [
-  "", // Bottom ad 1 — data-ad-slot number
-  "", // Bottom ad 2 — data-ad-slot number
-  "", // Bottom ad 3 — data-ad-slot number
+  "8663941038", // Bottom ad 1
+  "8663941038", // Bottom ad 2
+  "8663941038", // Bottom ad 3
 ];

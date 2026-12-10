@@ -1,25 +1,73 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const EMAIL = "sortssupport@gmail.com";
+
+const topics = [
+  "Technical issues or application errors.",
+  "Problems with any of our tools or services.",
+  "Privacy and data protection questions.",
+  "Suggestions for new features and improvements.",
+  "Reporting incorrect results or unexpected behaviour.",
+  "Website accessibility and usability issues.",
+  "Feedback, complaints, or general enquiries.",
+];
+
+const report = [
+  "The name of the platform you are using.",
+  "A brief description of the issue.",
+  "Steps to reproduce the problem, if possible.",
+  "Screenshots or relevant details, if available.",
+];
 ---
 <BaseLayout
-  title="Contact SortsToolStack — Support & Feedback"
-  description="Contact SortsToolStack support at support@sortstoolstack.in for help with DevTools, IMVORA, Pageox or PulseGrid, bug reports, feedback and editorial corrections."
+  title="Contact Us | SORTS ToolStack Support"
+  description="Contact SORTS ToolStack support at sortssupport@gmail.com for technical issues, bug reports, privacy questions, feature suggestions and feedback on DevTools, IMVORA, NUMIX, PAGEOX, PLAGIX and PULSEGRID."
   pageType="ContactPage"
   image="/og/contact.png"
-  breadcrumbs={[{ name: "Contact", path: "/contact/" }]}
+  breadcrumbs={[{ name: "Contact", path: "/contact" }]}
 >
   <section class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
-    <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Contact</p>
-    <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-slate-950">We’d like to hear from you.</h1>
-    <p class="mt-5 text-lg leading-8 text-slate-600">Questions about a product, feedback on a guide, or spotted something we should correct? Send us a note and include the page or tool you’re referring to so we can help more quickly.</p>
+    <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Contact us</p>
+    <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-slate-950">We're Here to Help!</h1>
+    <p class="mt-5 text-lg leading-8 text-slate-600">At SORTS ToolStack, user satisfaction and trust are important to us.</p>
+    <p class="mt-4 leading-8 text-slate-600">Whether you have a question, need technical assistance, want to report a problem, have a suggestion, or experience an issue while using any of our platforms, we are here to help.</p>
+    <p class="mt-4 leading-8 text-slate-600">We build and maintain our platforms with a commitment to providing a safe, simple, and reliable user experience.</p>
+
     <div class="mt-9 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+      <h2 class="sr-only">Get in Touch</h2>
       <div class="flex items-center gap-4">
         <img src="/logos/sortstoolstack-mark.webp" alt="" width="192" height="192" class="size-14" />
-        <div><p class="font-bold text-slate-900">SortsToolStack Support</p><p class="text-sm font-semibold text-slate-500">Email support</p></div>
+        <div><p class="font-bold text-slate-900">SORTS ToolStack Support Team</p><p class="text-sm font-semibold text-slate-500">Get in touch by email</p></div>
       </div>
-      <a class="mt-2 inline-block text-xl font-bold text-indigo-600 hover:text-indigo-800" href="mailto:support@sortstoolstack.in">support@sortstoolstack.in</a>
-      <p class="mt-4 text-sm leading-6 text-slate-600">We welcome product questions, bug reports, accessibility feedback, and corrections to our editorial content.</p>
+      <a class="mt-4 inline-block break-all text-xl font-bold text-indigo-600 hover:text-indigo-800" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <p class="mt-4 text-sm leading-6 text-slate-600">For any assistance, please contact our support team.</p>
     </div>
-    <p class="mt-7 text-sm leading-6 text-slate-500">Please do not email passwords, private keys, personal identity documents, or other sensitive information.</p>
+
+    <h2 class="mt-12 text-2xl font-bold text-slate-900">How Can We Help You?</h2>
+    <p class="mt-4 leading-8 text-slate-600">You can contact us regarding:</p>
+    <ul class="mt-2 list-disc space-y-2 pl-6 leading-7 text-slate-600">
+      {topics.map((t) => <li>{t}</li>)}
+    </ul>
+
+    <h2 class="mt-12 text-2xl font-bold text-slate-900">Report an Issue</h2>
+    <p class="mt-4 leading-8 text-slate-600">If you experience any problem while using our applications, please email us with:</p>
+    <ol class="mt-2 list-decimal space-y-2 pl-6 leading-7 text-slate-600">
+      {report.map((r) => <li>{r}</li>)}
+    </ol>
+    <p class="mt-4 leading-8 text-slate-600">Our team will review your report, investigate the issue, and work towards resolving it.</p>
+    <p class="mt-4 leading-8 text-slate-600">If an issue affects our users, we aim to address it as quickly as possible and provide relevant updates whenever possible.</p>
+
+    <h2 class="mt-12 text-2xl font-bold text-slate-900">Our Support Commitment</h2>
+    <p class="mt-4 leading-8 text-slate-600">We value every user and every suggestion.</p>
+    <p class="mt-4 leading-8 text-slate-600">We are continuously working to improve our platforms, resolve reported problems, strengthen security, and provide a better experience.</p>
+    <p class="mt-4 leading-8 text-slate-600">Your feedback helps us identify problems, improve existing features, and build more useful tools for everyone.</p>
+    <p class="mt-6 rounded-2xl border-l-4 border-indigo-500 bg-indigo-50 px-6 py-4 text-lg font-semibold text-slate-900">We listen. We improve. We build for everyone.</p>
+
+    <p class="mt-8 leading-8 text-slate-600">Thank you for choosing SORTS ToolStack.</p>
+    <p class="mt-2 font-bold text-slate-900">SORTS ToolStack Support Team</p>
+    <p class="text-slate-600">Email: <a class="text-indigo-600 underline" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+
+    <p class="mt-10 text-sm leading-6 text-slate-500">Please do not email passwords, private keys, personal identity documents, or other sensitive information.</p>
   </section>
 </BaseLayout>

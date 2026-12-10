@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 
 const { guide } = Astro.props;
 const { Content } = await render(guide);
-const url = new URL(`/blog/${guide.id}/`, Astro.site).href;
+const url = new URL(`/blog/${guide.id}`, Astro.site).href;
 const articleJsonLd = [
   {
     "@context": "https://schema.org",
@@ -39,7 +39,7 @@ const articleJsonLd = [
   publishedTime={guide.data.pubDate}
   modifiedTime={guide.data.updatedDate ?? guide.data.pubDate}
   jsonLd={articleJsonLd}
-  breadcrumbs={[{ name: "Developer guides", path: "/blog/" }, { name: guide.data.title, path: `/blog/${guide.id}/` }]}
+  breadcrumbs={[{ name: "Developer guides", path: "/blog" }, { name: guide.data.title, path: `/blog/${guide.id}` }]}
 >
   <article class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
     <a href="/blog" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">← All developer guides</a>

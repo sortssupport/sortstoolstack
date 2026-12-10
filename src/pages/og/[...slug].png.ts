@@ -15,7 +15,7 @@ export const getStaticPaths = (async () => {
   const guides = await getCollection("blog");
   const pages: { slug: string; card: Card }[] = [
     { slug: "about", card: { eyebrow: "About us", title: "Useful tools. Clear explanations. A more thoughtful web." } },
-    { slug: "contact", card: { eyebrow: "Contact", title: "We’d like to hear from you.", subtitle: "support@sortstoolstack.in" } },
+    { slug: "contact", card: { eyebrow: "Contact", title: "We’re Here to Help!", subtitle: "sortssupport@gmail.com" } },
     { slug: "blog", card: { eyebrow: "Developer guides", title: "Practical tutorials for everyday development work." } },
     { slug: "privacy-policy", card: { eyebrow: "Legal", title: "Privacy policy" } },
     { slug: "terms", card: { eyebrow: "Legal", title: "Terms of service" } },

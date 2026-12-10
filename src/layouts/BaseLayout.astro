@@ -16,7 +16,7 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** schema.org page type, e.g. AboutPage, ContactPage, CollectionPage */
   pageType?: string;
-  /** Breadcrumb trail after Home, e.g. [{ name: "About", path: "/about/" }] */
+  /** Breadcrumb trail after Home, e.g. [{ name: "About", path: "/about" }] */
   breadcrumbs?: { name: string; path: string }[];
 }
 
@@ -35,7 +35,13 @@ const {
   breadcrumbs = [],
 } = Astro.props;
 const site = Astro.site!;
-const canonical = new URL(canonicalPath, site);
+// Canonical: https + non-www (from `site`), no trailing slash (except "/"), no ".html", no query string.
+const normalizePath = (p: string) => {
+  let out = p.split(/[?#]/)[0].replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  if (out.length > 1) out = out.replace(/\/+$/, "");
+  return out || "/";
+};
+const canonical = new URL(noindex ? canonicalPath : normalizePath(canonicalPath), site);
 const imageUrl = new URL(image, site);
 
 const orgId = new URL("/#organization", site).href;
@@ -56,17 +62,19 @@ const baseJsonLd = [
     },
     image: new URL("/og-image.jpg", site).href,
     description: "All-in-one online tools: privacy-first browser utilities and practical developer guides.",
-    email: "support@sortstoolstack.in",
+    email: "sortssupport@gmail.com",
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "support@sortstoolstack.in",
+      email: "sortssupport@gmail.com",
       availableLanguage: ["English"],
     },
-    knowsAbout: ["Developer tools", "Image compression", "PDF compression", "Data formats", "APIs", "Content creator tools"],
+    knowsAbout: ["Developer tools", "Image compression", "PDF compression", "Data formats", "APIs", "Content creator tools", "Calculators and converters", "Plagiarism checking", "Education technology"],
     owns: [
       { "@type": "WebApplication", name: "DevTools", url: "https://devtools.sortstoolstack.in/", applicationCategory: "DeveloperApplication", operatingSystem: "Any (web browser)", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
       { "@type": "WebApplication", name: "IMVORA", url: "https://imvora.sortstoolstack.in/", applicationCategory: "MultimediaApplication", operatingSystem: "Any (web browser)", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+      { "@type": "WebApplication", name: "NUMIX", url: "https://numix.sortstoolstack.in/", applicationCategory: "UtilitiesApplication", operatingSystem: "Any (web browser)", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+      { "@type": "WebApplication", name: "PLAGIX", url: "https://plagix.sortstoolstack.in/", applicationCategory: "EducationalApplication", operatingSystem: "Any (web browser)", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
       { "@type": "WebApplication", name: "PulseGrid", url: "https://pulsegrid.sortstoolstack.in/", applicationCategory: "BusinessApplication", operatingSystem: "Any (web browser)", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
       { "@type": "WebApplication", name: "Pageox", url: "https://pageox.sortstoolstack.in/", applicationCategory: "UtilitiesApplication", operatingSystem: "Any (web browser)", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     ],
