@@ -1,0 +1,28 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS (only if not already HTTPS behind Hostinger CDN)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Single-hop 301 redirects for legacy policy aliases
+  RewriteRule ^privacy/?$ /privacy-policy/ [L,R=301]
+  RewriteRule ^terms-and-conditions/?$ /terms/ [L,R=301]
+
+  # Append trailing slash ONLY when the requested path is an existing directory and lacks a trailing slash
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ /$1/ [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "^(sitemap-index|sitemap-0|sitemap)\.xml$">
+    Header set Content-Type "application/xml; charset=utf-8"
+    Header set X-Robots-Tag "noindex"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
