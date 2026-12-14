@@ -3,8 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const guides = (await getCollection("blog"))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const faqs = [
   {
@@ -83,7 +82,7 @@ const faqJsonLd = [
         <p style="--d:160ms" class="reveal mt-6 max-w-xl text-lg leading-8 text-slate-600">SortsToolStack brings together thoughtful browser-based utilities, digital products, and clear developer guides—so you can solve everyday technical tasks with less friction.</p>
         <div style="--d:240ms" class="reveal mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a href="#products" class="btn-shine inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-500/40">Explore our products <span aria-hidden="true">↓</span></a>
-          <a href="/blog" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:text-indigo-700">Read developer guides</a>
+          <a href="/blog/" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:text-indigo-700">Read developer guides</a>
         </div>
         <dl style="--d:320ms" class="reveal mt-10 grid max-w-md grid-cols-3 gap-4 sm:max-w-lg border-t border-slate-200 pt-6">
           <div><dt class="text-xs font-medium text-slate-500">Products</dt><dd class="mt-1 text-2xl font-extrabold text-slate-950">7</dd></div>
@@ -112,7 +111,7 @@ const faqJsonLd = [
             <a href="https://numix.sortstoolstack.in/" class="hero-app"><img src="/logos/numix.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-0.6s" /><span><span class="block text-sm font-bold text-slate-900">NUMIX</span><span class="block text-xs text-slate-500">Calculators</span></span></a>
             <a href="https://plagix.sortstoolstack.in/" class="hero-app"><img src="/logos/plagix.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-1.8s" /><span><span class="block text-sm font-bold text-slate-900">PLAGIX</span><span class="block text-xs text-slate-500">Text checker</span></span></a>
             <a href="https://logiqo.sortstoolstack.in/" class="hero-app"><img src="/logos/logiqo.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-3s" /><span><span class="block text-sm font-bold text-slate-900">LOGIQO</span><span class="block text-xs text-slate-500">Fun games</span></span></a>
-            <a href="/blog" class="hero-app"><img src="/logos/sortstoolstack-mark.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-4.2s" /><span><span class="block text-sm font-bold text-slate-900">Guides</span><span class="block text-xs text-slate-500">Learn &amp; build</span></span></a>
+            <a href="/blog/" class="hero-app"><img src="/logos/sortstoolstack-mark.webp" alt="" width="48" height="48" class="float-icon" style="--fd:-4.2s" /><span><span class="block text-sm font-bold text-slate-900">Guides</span><span class="block text-xs text-slate-500">Learn &amp; build</span></span></a>
             <div class="gradient-flow col-span-2 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-4 text-white shadow-lg shadow-indigo-500/20"><p class="text-sm font-semibold">🔒 Your data stays yours</p><p class="mt-1 text-xs leading-5 text-indigo-100">Our browser-first utilities handle common tasks without making you sign up or upload files to a server.</p></div>
           </div>
         </div>
@@ -177,7 +176,7 @@ const faqJsonLd = [
         <p class="mt-3 leading-7 text-slate-600">50 free browser games for all ages — arcade, puzzle, brain, word and quiz games on mobile and desktop. No sign-up, no downloads, just fun.</p>
         <span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-orange-700">Play LOGIQO <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span></span>
       </a>
-      <a href="/blog" class="product-card tilt reveal group" data-tilt style="--d:120ms;--accent:#db2777;--glow:rgb(219 39 119 / 0.18)">
+      <a href="/blog/" class="product-card tilt reveal group" data-tilt style="--d:120ms;--accent:#db2777;--glow:rgb(219 39 119 / 0.18)">
         <span class="tilt-glare" aria-hidden="true"></span>
         <div class="depth-2 flex items-start justify-between"><img src="/logos/sortstoolstack-mark.webp" alt="Developer guides logo" width="64" height="64" loading="lazy" class="product-logo" /><span class="product-arrow" aria-hidden="true">→</span></div>
         <h3 class="mt-6 text-xl font-bold text-slate-950">Developer guides</h3>
@@ -210,11 +209,11 @@ const faqJsonLd = [
     <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
       <div class="reveal flex flex-wrap items-end justify-between gap-5">
         <div><p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">From the publication</p><h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-950">Latest developer guides</h2><p class="mt-3 max-w-xl leading-7 text-slate-600">Straightforward explanations of formats, APIs, time, and the small details that make technical work easier.</p></div>
-        <a href="/blog" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">Browse all guides <span aria-hidden="true">→</span></a>
+        <a href="/blog/" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">Browse all guides <span aria-hidden="true">→</span></a>
       </div>
       <div class="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3 md:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
         {guides.map((guide, i) => (
-          <a href={`/blog/${guide.id}`} style={`--d:${i * 110}ms`} class="guide-card tilt reveal group rounded-2xl border border-slate-200 bg-white p-6" data-tilt data-tilt-max="6">
+          <a href={`/blog/${guide.id}/`} style={`--d:${i * 110}ms`} class="guide-card tilt reveal group rounded-2xl border border-slate-200 bg-white p-6" data-tilt data-tilt-max="6">
             <span class="tilt-glare" aria-hidden="true"></span>
             <div class="flex items-center justify-between text-xs font-medium text-slate-500"><span class="rounded-full bg-slate-100 px-2.5 py-1">{guide.data.category}</span><span>{guide.data.readingTime}</span></div>
             <h3 class="mt-5 text-lg font-bold leading-7 text-slate-900 group-hover:text-indigo-700">{guide.data.title}</h3>

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /sitemap-index.xml
+Allow: /sitemap-0.xml
 
 Sitemap: https://sortstoolstack.in/sitemap-index.xml

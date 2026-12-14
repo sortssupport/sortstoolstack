@@ -37,10 +37,11 @@ const {
   breadcrumbs = [],
 } = Astro.props;
 const site = Astro.site!;
-// Canonical: https + non-www (from `site`), no trailing slash (except "/"), no ".html", no query string.
+// Canonical: https + non-www (from `site`), trailing slash (e.g. "/blog/"), no ".html", no query string.
 const normalizePath = (p: string) => {
   let out = p.split(/[?#]/)[0].replace(/\/index\.html$/, "/").replace(/\.html$/, "");
-  if (out.length > 1) out = out.replace(/\/+$/, "");
+  if (!out.startsWith("/")) out = `/${out}`;
+  if (!out.endsWith("/")) out = `${out}/`;
   return out || "/";
 };
 const canonical = new URL(noindex ? canonicalPath : normalizePath(canonicalPath), site);
@@ -191,9 +192,9 @@ const allJsonLd = [...baseJsonLd, ...pageJsonLd, ...jsonLd];
         <div class="hidden items-center gap-1 text-sm font-medium text-slate-600 md:flex">
           <a class="nav-link" href="/">Home</a>
           <a class="nav-link" href="/#products">Products</a>
-          <a class="nav-link" href="/blog">Guides</a>
-          <a class="nav-link" href="/about">About</a>
-          <a class="nav-link" href="/contact">Contact</a>
+          <a class="nav-link" href="/blog/">Guides</a>
+          <a class="nav-link" href="/about/">About</a>
+          <a class="nav-link" href="/contact/">Contact</a>
           <a class="ml-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 font-semibold text-white shadow-md shadow-indigo-500/25 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/30" href="https://devtools.sortstoolstack.in">Open DevTools <span aria-hidden="true">↗</span></a>
         </div>
         <details class="group relative md:hidden">
@@ -204,9 +205,9 @@ const allJsonLd = [...baseJsonLd, ...pageJsonLd, ...jsonLd];
           <div class="absolute right-0 mt-3 w-64 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl shadow-slate-900/10">
             <a class="mobile-link" href="/">Home</a>
             <a class="mobile-link" href="/#products">Products</a>
-            <a class="mobile-link" href="/blog">Guides</a>
-            <a class="mobile-link" href="/about">About</a>
-            <a class="mobile-link" href="/contact">Contact</a>
+            <a class="mobile-link" href="/blog/">Guides</a>
+            <a class="mobile-link" href="/about/">About</a>
+            <a class="mobile-link" href="/contact/">Contact</a>
             <a class="mt-2 block rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-3 text-center text-sm font-semibold text-white" href="https://devtools.sortstoolstack.in">Open DevTools ↗</a>
           </div>
         </details>
@@ -241,7 +242,7 @@ const allJsonLd = [...baseJsonLd, ...pageJsonLd, ...jsonLd];
         <div>
           <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">Explore</h2>
           <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
-            <li><a class="footer-link" href="/blog">Developer guides</a></li>
+            <li><a class="footer-link" href="/blog/">Developer guides</a></li>
             <li><a class="footer-link" href="https://devtools.sortstoolstack.in">DevTools</a></li>
             <li><a class="footer-link" href="https://imvora.sortstoolstack.in/">IMVORA</a></li>
             <li><a class="footer-link" href="https://pulsegrid.sortstoolstack.in/">PulseGrid</a></li>
@@ -254,10 +255,11 @@ const allJsonLd = [...baseJsonLd, ...pageJsonLd, ...jsonLd];
         <div>
           <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900">Information</h2>
           <ul class="mt-4 space-y-2.5 text-sm text-slate-600">
-            <li><a class="footer-link" href="/about">About</a></li>
-            <li><a class="footer-link" href="/contact">Contact</a></li>
-            <li><a class="footer-link" href="/privacy-policy">Privacy policy</a></li>
-            <li><a class="footer-link" href="/terms">Terms of service</a></li>
+            <li><a class="footer-link" href="/about/">About</a></li>
+            <li><a class="footer-link" href="/contact/">Contact</a></li>
+            <li><a class="footer-link" href="/privacy-policy/">Privacy policy</a></li>
+            <li><a class="footer-link" href="/terms/">Terms of service</a></li>
+            <li><a class="footer-link" href="/disclaimer/">Disclaimer</a></li>
           </ul>
         </div>
       </div>

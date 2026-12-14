@@ -36,12 +36,12 @@ const listJsonLd = [
     <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {guides.map((guide) => (
         <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-500/10">
-          <a href={`/blog/${guide.id}`} tabindex="-1" aria-hidden="true" class="block border-b border-slate-100"><img src={`/og/blog/${guide.id}.png`} alt="" width="1200" height="630" loading="lazy" class="aspect-[1200/630] w-full object-cover" /></a>
+          <a href={`/blog/${guide.id}/`} tabindex="-1" aria-hidden="true" class="block border-b border-slate-100"><img src={`/og/blog/${guide.id}.png`} alt="" width="1200" height="630" loading="lazy" class="aspect-[1200/630] w-full object-cover" /></a>
           <div class="p-6">
           <div class="flex items-center justify-between text-xs font-medium text-slate-500"><span class="rounded-full bg-indigo-50 px-2.5 py-1 text-indigo-700">{guide.data.category}</span><span>{guide.data.readingTime}</span></div>
-          <h2 class="mt-5 text-lg font-bold leading-7 text-slate-900"><a class="hover:text-indigo-700" href={`/blog/${guide.id}`}>{guide.data.title}</a></h2>
+          <h2 class="mt-5 text-lg font-bold leading-7 text-slate-900"><a class="hover:text-indigo-700" href={`/blog/${guide.id}/`}>{guide.data.title}</a></h2>
           <p class="mt-3 text-sm leading-6 text-slate-600">{guide.data.description}</p>
-          <a class="mt-5 inline-block text-sm font-semibold text-indigo-600" href={`/blog/${guide.id}`}>Read the guide <span aria-hidden="true">→</span></a>
+          <a class="mt-5 inline-block text-sm font-semibold text-indigo-600" href={`/blog/${guide.id}/`}>Read the guide <span aria-hidden="true">→</span></a>
           </div>
         </article>
       ))}

@@ -42,7 +42,7 @@ const articleJsonLd = [
   breadcrumbs={[{ name: "Developer guides", path: "/blog" }, { name: guide.data.title, path: `/blog/${guide.id}` }]}
 >
   <article class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-    <a href="/blog" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">← All developer guides</a>
+    <a href="/blog/" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">← All developer guides</a>
     <header class="mt-8 border-b border-slate-200 pb-8">
       <div class="flex flex-wrap items-center gap-3 text-sm text-slate-500">
         <span class="rounded-full bg-indigo-50 px-3 py-1 font-medium text-indigo-700">{guide.data.category}</span>
@@ -53,7 +53,7 @@ const articleJsonLd = [
       <p class="mt-5 text-lg leading-8 text-slate-600">{guide.data.description}</p>
       <div class="mt-7 flex items-center gap-3">
         <img src="/logos/sortstoolstack-mark.webp" alt="" width="192" height="192" class="size-11" />
-        <div class="text-sm leading-5"><p class="font-bold text-slate-900">SortsToolStack Team</p><p class="text-slate-500">Published by <a class="font-semibold text-indigo-600 hover:text-indigo-800" href="/about">SortsToolStack</a></p></div>
+        <div class="text-sm leading-5"><p class="font-bold text-slate-900">SortsToolStack Team</p><p class="text-slate-500">Published by <a class="font-semibold text-indigo-600 hover:text-indigo-800" href="/about/">SortsToolStack</a></p></div>
       </div>
     </header>
     <div class="article-content mt-8"><Content /></div>
