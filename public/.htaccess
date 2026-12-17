@@ -4,6 +4,8 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.sortstoolstack\.in$ [NC]
+  RewriteRule ^(.*)$ https://sortstoolstack.in/$1 [R=301,L]
 
   # Single-hop 301 redirects for legacy policy aliases
   RewriteRule ^privacy/?$ /privacy-policy/ [L,R=301]
