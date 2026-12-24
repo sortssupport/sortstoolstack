@@ -12,6 +12,12 @@ const platforms = [
   { name: "SORTS ToolStack", logo: "/logos/sortstoolstack-mark.webp", href: "https://sortstoolstack.in/", text: "Our main platform that brings our digital tools and services together." },
 ];
 
+const imvoraTools = [
+  { group: "Compress & edit", items: ["Image Compressor (20 KB, 50 KB, 100 KB, 200 KB or custom size)", "Image Resizer", "Image Cropper", "Background Remover", "Watermark Remover", "Image Watermark", "Passport Photo Maker"] },
+  { group: "Convert", items: ["JPG to PNG", "PNG to JPG", "WebP Converter", "AVIF Converter", "Image to Base64"] },
+  { group: "Generators & utilities", items: ["QR Code, Wi-Fi, WhatsApp, Business and vCard QR generators", "Barcode Generator", "Password Generator", "Random Number and Name Picker", "Lorem Ipsum Generator"] },
+];
+
 const mission = [
   "Make learning and knowledge easier to access.",
   "Help students and teachers with practical digital tools.",
@@ -59,6 +65,39 @@ const commitments = [
         </li>
       ))}
     </ol>
+
+    <section id="imvora" class="mt-12 scroll-mt-24 overflow-hidden rounded-3xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-6 shadow-sm sm:p-8" aria-labelledby="imvora-title">
+      <div class="flex items-center gap-4">
+        <img src="/logos/imvora.webp" alt="IMVORA logo" width="64" height="64" loading="lazy" class="size-16 shrink-0 object-contain" />
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">Platform spotlight</p>
+          <h2 id="imvora-title" class="mt-1 text-2xl font-bold text-slate-900">About IMVORA</h2>
+        </div>
+      </div>
+      <p class="mt-5 leading-8 text-slate-600"><strong class="text-slate-900">IMVORA</strong> is the SORTS ToolStack platform for images. It brings together free, simple tools to compress, resize, crop, convert and edit photos, so students, teachers, creators and everyday users can prepare images for forms, websites, assignments and social media in a few clicks.</p>
+      <p class="mt-4 leading-8 text-slate-600">Its best-known tool is the <strong class="text-slate-900">free online photo compressor</strong>: reduce JPG, PNG and WebP images to an exact size such as 20 KB, 50 KB, 100 KB or 200 KB, and check the quality before you download — useful for online application forms with strict file-size limits.</p>
+
+      <ul class="mt-6 grid gap-3 sm:grid-cols-3">
+        <li class="rounded-2xl bg-white/80 p-4 ring-1 ring-slate-200"><p class="font-bold text-slate-900">🔒 Private by design</p><p class="mt-1 text-sm leading-6 text-slate-600">Images are processed in your browser, without uploading them to a server.</p></li>
+        <li class="rounded-2xl bg-white/80 p-4 ring-1 ring-slate-200"><p class="font-bold text-slate-900">🎯 Exact file sizes</p><p class="mt-1 text-sm leading-6 text-slate-600">Hit a target size like 20 KB or 50 KB for forms and uploads.</p></li>
+        <li class="rounded-2xl bg-white/80 p-4 ring-1 ring-slate-200"><p class="font-bold text-slate-900">🆓 Free, no sign-up</p><p class="mt-1 text-sm leading-6 text-slate-600">Open a tool and start — no account or installation needed.</p></li>
+      </ul>
+
+      <h3 class="mt-7 text-lg font-bold text-slate-900">What you can do with IMVORA</h3>
+      <div class="mt-3 grid gap-5 sm:grid-cols-3">
+        {imvoraTools.map((g) => (
+          <div>
+            <p class="text-sm font-semibold text-sky-700">{g.group}</p>
+            <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-6 text-slate-600">
+              {g.items.map((it) => <li>{it}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-5 text-sm leading-6 text-slate-600">Supported formats include JPG, PNG, WebP and AVIF. IMVORA also publishes step-by-step image guides, such as how to reduce JPG size without losing quality.</p>
+
+      <a href="https://imvora.sortstoolstack.in/" class="btn-shine mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 sm:w-auto">Open IMVORA <span aria-hidden="true">↗</span></a>
+    </section>
 
     <h2 class="mt-12 text-2xl font-bold text-slate-900">Our Mission</h2>
     <p class="mt-4 leading-8 text-slate-600">Our mission is to make useful digital technology accessible to everyone, especially students and teachers.</p>
