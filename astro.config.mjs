@@ -15,16 +15,18 @@ for (const file of readdirSync(blogDir).filter((f) => f.endsWith(".md"))) {
   blogDates.set(`/blog/${file.replace(/\.md$/, "")}/`, d);
 }
 
-// Sitemap lastmod for non-article pages. Update a page's date when its content changes meaningfully.
+// Sitemap lastmod for non-article pages. Update a page's date only when its content changes meaningfully.
 const pageDates = {
-  // "/about/": "2027-01-15",
+  "/": "2026-12-14",
+  "/disclaimer/": "2026-12-14",
 };
-// Every page changed URL format (no slash -> trailing slash) on 2026-12-14, and its structured data
-// was corrected to match on 2026-12-27, so no page is reported as older than this.
+// The structured data of every other page was corrected on 2026-12-27 (trailing-slash URLs),
+// so those pages are never reported as older than this.
 const siteUpdated = "2026-12-27";
 const lastmodFor = (path) => {
-  const own = blogDates.get(path)?.toISOString().slice(0, 10) ?? pageDates[path] ?? siteUpdated;
-  return own > siteUpdated ? own : siteUpdated;
+  if (pageDates[path]) return pageDates[path];
+  const post = blogDates.get(path)?.toISOString().slice(0, 10) ?? siteUpdated;
+  return post > siteUpdated ? post : siteUpdated;
 };
 
 // Canonical URL strategy: https, non-www, trailing slash (e.g. https://sortstoolstack.in/blog/).
@@ -40,19 +42,6 @@ export default defineConfig({
         const path = rawPath.endsWith("/") ? rawPath : `${rawPath}/`;
         item.url = `https://sortstoolstack.in${path}`;
         item.lastmod = lastmodFor(path);
-        if (blogDates.has(path)) {
-          item.changefreq = "monthly";
-          item.priority = 0.8;
-        } else if (path === "/") {
-          item.changefreq = "weekly";
-          item.priority = 1.0;
-        } else if (path === "/blog/") {
-          item.changefreq = "weekly";
-          item.priority = 0.9;
-        } else {
-          item.changefreq = "yearly";
-          item.priority = 0.5;
-        }
         return item;
       },
     }),

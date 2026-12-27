@@ -7,6 +7,9 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} ^www\.sortstoolstack\.in$ [NC]
   RewriteRule ^(.*)$ https://sortstoolstack.in/$1 [R=301,L]
 
+  # Conventional sitemap address -> the generated sitemap index
+  RewriteRule ^sitemap\.xml$ /sitemap-index.xml [L,R=301]
+
   # Single-hop 301 redirects for legacy policy aliases
   RewriteRule ^privacy/?$ /privacy-policy/ [L,R=301]
   RewriteRule ^terms-and-conditions/?$ /terms/ [L,R=301]
