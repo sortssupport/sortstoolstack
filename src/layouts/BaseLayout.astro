@@ -118,7 +118,7 @@ if (breadcrumbs.length) {
       "@type": "ListItem",
       position: i + 1,
       name: b.name,
-      item: new URL(b.path, site).href,
+      item: new URL(normalizePath(b.path), site).href,
     })),
   });
 }

@@ -14,7 +14,7 @@ const listJsonLd = [
     itemListElement: guides.map((g, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: new URL(`/blog/${g.id}`, Astro.site).href,
+      url: new URL(`/blog/${g.id}/`, Astro.site).href,
       name: g.data.title,
     })),
   },
